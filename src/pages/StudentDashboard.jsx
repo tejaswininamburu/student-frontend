@@ -68,7 +68,7 @@ function DocumentsTab() {
       const formData = new FormData();
       formData.append("file", selectedFile);
       formData.append("type", selectedType);
-      await axios.post("http://student-backend-09o3.onrender.com/api/documents/upload", formData, {
+      await axios.post("https://student-backend-09o3.onrender.com/api/documents/upload", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${studentInfo.token}`,
@@ -244,7 +244,7 @@ export default function StudentDashboard() {
       if (certificateFile) {
         data.append("certificate", certificateFile);
       }
-      await axios.post("http://student-backend-09o3.onrender.com/api/achievements", data, {
+      await axios.post("https://student-backend-09o3.onrender.com/api/achievements", data, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${studentInfo.token}`,

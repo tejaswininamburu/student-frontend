@@ -16,7 +16,7 @@ export default function ForgotPassword() {
     try {
       setLoading(true);
       const { data } = await axios.post(
-        "http://student-backend-09o3.onrender.com/api/auth/forgot-password",
+        "https://student-backend-09o3.onrender.com/api/auth/forgot-password",
         { email }
       );
       setSuccess(data.message);

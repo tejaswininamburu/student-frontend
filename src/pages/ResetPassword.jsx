@@ -30,7 +30,7 @@ export default function ResetPassword() {
     try {
       setLoading(true);
       const { data } = await axios.put(
-        `http://student-backend-09o3.onrender.com/api/auth/reset-password/${token}`,
+        `https://student-backend-09o3.onrender.com/api/auth/reset-password/${token}`,
         { password }
       );
       setSuccess(data.message);

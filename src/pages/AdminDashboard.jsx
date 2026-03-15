@@ -102,7 +102,7 @@ export default function AdminDashboard() {
       formData.append("file", uploadFile);
       formData.append("type", uploadType);
       formData.append("regNo", uploadRegNo.toUpperCase());
-      await axios.post("http://student-backend-09o3.onrender.com/api/documents/upload", formData, {
+      await axios.post("https://student-backend-09o3.onrender.com/api/documents/upload", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${adminInfo.token}`,

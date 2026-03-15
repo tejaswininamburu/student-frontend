@@ -29,7 +29,7 @@ export function AppProvider({ children }) {
       
       // Fetch full profile after login
       const token = data.token;
-      const profileRes = await axios.get("http://student-backend-09o3.onrender.com/api/auth/me", {
+      const profileRes = await axios.get("https://student-backend-09o3.onrender.com/api/auth/me", {
         headers: { Authorization: `Bearer ${token}` }
       });
       

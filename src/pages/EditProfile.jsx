@@ -58,7 +58,7 @@ export default function EditProfile() {
       const data = new FormData();
       data.append("photo", photoFile);
       const { data: res } = await axios.post(
-        "http://student-backend-09o3.onrender.com/api/students/photo",
+        "https://student-backend-09o3.onrender.com/api/students/photo",
         data,
         {
           headers: {
@@ -85,7 +85,7 @@ export default function EditProfile() {
       setLoading(true);
       const studentInfo = JSON.parse(localStorage.getItem("studentInfo"));
       const { data } = await axios.put(
-        "http://student-backend-09o3.onrender.com/api/students/profile",
+        "https://student-backend-09o3.onrender.com/api/students/profile",
         formData,
         { headers: { Authorization: `Bearer ${studentInfo.token}` } }
       );
