@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, User, FileText, Award, GraduationCap, Trophy, Briefcase, BookOpen, Cpu, Dumbbell, Music, Calendar, ChevronRight, Plus, XCircle, LogOut, ExternalLink } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import ChatBot from "../components/ChatBot";
 import { getMyAchievements, deleteAchievement, getMyDocuments, deleteDocument } from "../api/axios";
 import axios from "axios";
 
@@ -26,19 +27,10 @@ const typeColor = {
 };
 
 const documentTypes = [
-  "Aadhaar Card",
-  "PAN Card",
-  "Mark Memo (10th)",
-  "Mark Memo (12th)",
-  "Mark Memo (Diploma)",
-  "Voter ID",
-  "APAAR / ABC ID",
-  "Transfer Certificate",
-  "Migration Certificate",
-  "Income Certificate",
-  "Caste Certificate",
-  "Residence Certificate",
-  "Other",
+  "Aadhaar Card", "PAN Card", "Mark Memo (10th)", "Mark Memo (12th)",
+  "Mark Memo (Diploma)", "Voter ID", "APAAR / ABC ID", "Transfer Certificate",
+  "Migration Certificate", "Income Certificate", "Caste Certificate",
+  "Residence Certificate", "Other",
 ];
 
 // ─── Documents Tab ─────────────────────────────────────────────────────────
@@ -91,23 +83,15 @@ function DocumentsTab() {
   };
 
   const selectStyle = {
-    width: "100%",
-    backgroundColor: "#0f172a",
-    border: "1px solid rgba(255,255,255,0.12)",
-    borderRadius: 10,
-    padding: "10px 14px",
-    color: "white",
-    fontSize: 14,
-    outline: "none",
-    boxSizing: "border-box",
-    cursor: "pointer",
+    width: "100%", backgroundColor: "#0f172a",
+    border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10,
+    padding: "10px 14px", color: "white", fontSize: 14,
+    outline: "none", boxSizing: "border-box", cursor: "pointer",
   };
 
   return (
     <div>
       <style>{`select option { background-color: #0f172a !important; color: white !important; }`}</style>
-
-      {/* Upload Section */}
       <div style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.25)", borderRadius: 16, padding: 24, marginBottom: 24 }}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>Upload Document</div>
         <div style={{ fontSize: 13, color: "#64748b", marginBottom: 16 }}>
@@ -117,28 +101,16 @@ function DocumentsTab() {
           <div>
             <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 6 }}>Document Type</label>
             <select value={selectedType} onChange={e => setSelectedType(e.target.value)} style={selectStyle}>
-              {documentTypes.map(t => (
-                <option key={t} value={t} style={{ backgroundColor: "#0f172a", color: "white" }}>{t}</option>
-              ))}
+              {documentTypes.map(t => <option key={t} value={t} style={{ backgroundColor: "#0f172a", color: "white" }}>{t}</option>)}
             </select>
           </div>
           <div>
-            <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 6 }}>
-              Select File (PDF or Image, max 5MB)
-            </label>
-            <input
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
-              onChange={e => setSelectedFile(e.target.files[0])}
-              style={{ width: "100%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "10px 14px", color: "white", fontSize: 14, outline: "none", boxSizing: "border-box", cursor: "pointer" }}
-            />
+            <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 6 }}>Select File (PDF or Image, max 5MB)</label>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setSelectedFile(e.target.files[0])}
+              style={{ width: "100%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "10px 14px", color: "white", fontSize: 14, outline: "none", boxSizing: "border-box", cursor: "pointer" }} />
           </div>
         </div>
-        {selectedFile && (
-          <div style={{ marginTop: 10, fontSize: 13, color: "#94a3b8" }}>
-            Selected: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
-          </div>
-        )}
+        {selectedFile && <div style={{ marginTop: 10, fontSize: 13, color: "#94a3b8" }}>Selected: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)</div>}
         {error && <div style={{ color: "#f87171", fontSize: 13, marginTop: 10 }}>{error}</div>}
         {success && <div style={{ color: "#6ee7b7", fontSize: 13, marginTop: 10 }}>{success}</div>}
         <button onClick={handleUpload} disabled={uploading}
@@ -147,12 +119,9 @@ function DocumentsTab() {
         </button>
       </div>
 
-      {/* Documents List */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 }}>
         {documents.length === 0 ? (
-          <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: 40, textAlign: "center", color: "#64748b", gridColumn: "1/-1" }}>
-            No documents uploaded yet!
-          </div>
+          <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: 40, textAlign: "center", color: "#64748b", gridColumn: "1/-1" }}>No documents uploaded yet!</div>
         ) : (
           documents.map((doc) => (
             <div key={doc._id} style={{ background: "rgba(255,255,255,0.04)", border: `1px solid ${doc.status === "Verified" ? "rgba(16,185,129,0.25)" : doc.status === "Rejected" ? "rgba(239,68,68,0.25)" : "rgba(245,158,11,0.25)"}`, borderRadius: 14, padding: 20 }}>
@@ -170,21 +139,13 @@ function DocumentsTab() {
                   {doc.status === "Verified" ? "✅ Verified" : doc.status === "Rejected" ? "❌ Rejected" : "⏳ Pending"}
                 </span>
                 <div style={{ display: "flex", gap: 6 }}>
-                  <a href={doc.fileUrl} target="_blank" rel="noreferrer" style={{ background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.3)", color: "#93c5fd", borderRadius: 7, padding: "4px 12px", cursor: "pointer", fontSize: 11, textDecoration: "none" }}>
-                    View
-                  </a>
+                  <a href={doc.fileUrl} target="_blank" rel="noreferrer" style={{ background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.3)", color: "#93c5fd", borderRadius: 7, padding: "4px 12px", cursor: "pointer", fontSize: 11, textDecoration: "none" }}>View</a>
                   {doc.status !== "Verified" && (
-                    <button onClick={() => handleDelete(doc._id)} style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", color: "#f87171", borderRadius: 7, padding: "4px 12px", cursor: "pointer", fontSize: 11 }}>
-                      Delete
-                    </button>
+                    <button onClick={() => handleDelete(doc._id)} style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", color: "#f87171", borderRadius: 7, padding: "4px 12px", cursor: "pointer", fontSize: 11 }}>Delete</button>
                   )}
                 </div>
               </div>
-              {doc.adminComment && (
-                <div style={{ marginTop: 8, fontSize: 11, color: "#f87171", fontStyle: "italic" }}>
-                  ⚠️ {doc.adminComment}
-                </div>
-              )}
+              {doc.adminComment && <div style={{ marginTop: 8, fontSize: 11, color: "#f87171", fontStyle: "italic" }}>⚠️ {doc.adminComment}</div>}
             </div>
           ))
         )}
@@ -199,15 +160,11 @@ export default function StudentDashboard() {
   const navigate = useNavigate();
   const [tab, setTab] = useState("profile");
   const [achievements, setAchievements] = useState([]);
+  const [documents, setDocuments] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [achievementFilter, setAchievementFilter] = useState("All");
   const [formData, setFormData] = useState({
-    title: "",
-    type: "Hackathon",
-    description: "",
-    prize: "",
-    year: "2024-25",
-    semester: "Sem 1",
+    title: "", type: "Hackathon", description: "", prize: "", year: "2024-25", semester: "Sem 1",
   });
   const [certificateFile, setCertificateFile] = useState(null);
   const [formError, setFormError] = useState("");
@@ -216,6 +173,7 @@ export default function StudentDashboard() {
   useEffect(() => {
     if (!currentStudent) { navigate("/"); return; }
     fetchAchievements();
+    fetchDocs();
   }, [currentStudent]);
 
   const fetchAchievements = async () => {
@@ -225,12 +183,16 @@ export default function StudentDashboard() {
     } catch (err) { console.log(err); }
   };
 
+  const fetchDocs = async () => {
+    try {
+      const { data } = await getMyDocuments();
+      setDocuments(data);
+    } catch (err) { console.log(err); }
+  };
+
   const handleAddAchievement = async () => {
     setFormError("");
-    if (!formData.title || !formData.description) {
-      setFormError("Title and description are required!");
-      return;
-    }
+    if (!formData.title || !formData.description) { setFormError("Title and description are required!"); return; }
     try {
       setFormLoading(true);
       const studentInfo = JSON.parse(localStorage.getItem("studentInfo"));
@@ -241,14 +203,9 @@ export default function StudentDashboard() {
       data.append("prize", formData.prize);
       data.append("year", formData.year);
       data.append("semester", formData.semester);
-      if (certificateFile) {
-        data.append("certificate", certificateFile);
-      }
+      if (certificateFile) data.append("certificate", certificateFile);
       await axios.post("https://student-backend-09o3.onrender.com/api/achievements", data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${studentInfo.token}`,
-        },
+        headers: { "Content-Type": "multipart/form-data", Authorization: `Bearer ${studentInfo.token}` },
       });
       setShowForm(false);
       setFormData({ title: "", type: "Hackathon", description: "", prize: "", year: "2024-25", semester: "Sem 1" });
@@ -262,7 +219,7 @@ export default function StudentDashboard() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this achievement?")) return;
+    if (!window.confirm("Are you sure?")) return;
     try { await deleteAchievement(id); fetchAchievements(); }
     catch (err) { console.log(err); }
   };
@@ -270,42 +227,25 @@ export default function StudentDashboard() {
   if (!currentStudent) return null;
   const s = currentStudent;
 
-  // Filter achievements
   const filteredAchievements = achievementFilter === "All"
     ? achievements
     : achievements.filter(a => a.type === achievementFilter);
 
   const inputStyle = {
-    width: "100%",
-    background: "rgba(255,255,255,0.07)",
-    border: "1px solid rgba(255,255,255,0.12)",
-    borderRadius: 10,
-    padding: "10px 14px",
-    color: "white",
-    fontSize: 14,
-    outline: "none",
-    boxSizing: "border-box",
+    width: "100%", background: "rgba(255,255,255,0.07)",
+    border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10,
+    padding: "10px 14px", color: "white", fontSize: 14,
+    outline: "none", boxSizing: "border-box",
   };
 
   const selectStyle = {
-    width: "100%",
-    backgroundColor: "#0f172a",
-    border: "1px solid rgba(255,255,255,0.12)",
-    borderRadius: 10,
-    padding: "10px 14px",
-    color: "white",
-    fontSize: 14,
-    outline: "none",
-    boxSizing: "border-box",
-    cursor: "pointer",
+    width: "100%", backgroundColor: "#0f172a",
+    border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10,
+    padding: "10px 14px", color: "white", fontSize: 14,
+    outline: "none", boxSizing: "border-box", cursor: "pointer",
   };
 
-  const labelStyle = {
-    fontSize: 13,
-    color: "#94a3b8",
-    display: "block",
-    marginBottom: 6,
-  };
+  const labelStyle = { fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 6 };
 
   const tabs = [
     { id: "profile", label: "Profile", icon: <User size={16}/> },
@@ -407,7 +347,6 @@ export default function StudentDashboard() {
         {/* Achievements Tab */}
         {tab === "achievements" && (
           <div>
-            {/* Top bar — Add button + filters */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {["All", ...Object.keys(typeColor)].map(f => (
@@ -422,7 +361,6 @@ export default function StudentDashboard() {
               </button>
             </div>
 
-            {/* Add Achievement Form */}
             {showForm && (
               <div style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.25)", borderRadius: 16, padding: 24, marginBottom: 20 }}>
                 <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 16 }}>Add New Achievement</div>
@@ -454,20 +392,9 @@ export default function StudentDashboard() {
                     <input value={formData.prize} onChange={e => setFormData({ ...formData, prize: e.target.value })} placeholder="e.g. 1st Place, Finalist" style={inputStyle} />
                   </div>
                   <div>
-                    <label style={labelStyle}>
-                      Certificate / Proof 📎 <span style={{ color: "#64748b", fontSize: 11 }}>(PDF or Image, optional)</span>
-                    </label>
-                    <input
-                      type="file"
-                      accept=".pdf,.jpg,.jpeg,.png"
-                      onChange={e => setCertificateFile(e.target.files[0])}
-                      style={{ ...inputStyle, cursor: "pointer" }}
-                    />
-                    {certificateFile && (
-                      <div style={{ marginTop: 6, fontSize: 12, color: "#94a3b8" }}>
-                        Selected: {certificateFile.name} ({(certificateFile.size / 1024 / 1024).toFixed(2)} MB)
-                      </div>
-                    )}
+                    <label style={labelStyle}>Certificate / Proof 📎 <span style={{ color: "#64748b", fontSize: 11 }}>(PDF or Image, optional)</span></label>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertificateFile(e.target.files[0])} style={{ ...inputStyle, cursor: "pointer" }} />
+                    {certificateFile && <div style={{ marginTop: 6, fontSize: 12, color: "#94a3b8" }}>Selected: {certificateFile.name} ({(certificateFile.size / 1024 / 1024).toFixed(2)} MB)</div>}
                   </div>
                 </div>
                 <div style={{ marginTop: 14 }}>
@@ -481,7 +408,6 @@ export default function StudentDashboard() {
               </div>
             )}
 
-            {/* Achievements List */}
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {filteredAchievements.length === 0 ? (
                 <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: 40, textAlign: "center", color: "#64748b" }}>
@@ -509,11 +435,7 @@ export default function StudentDashboard() {
                           </a>
                         )}
                       </div>
-                      {a.adminComment && (
-                        <div style={{ marginTop: 8, fontSize: 12, color: "#64748b", fontStyle: "italic" }}>
-                          Admin: {a.adminComment}
-                        </div>
-                      )}
+                      {a.adminComment && <div style={{ marginTop: 8, fontSize: 12, color: "#64748b", fontStyle: "italic" }}>Admin: {a.adminComment}</div>}
                     </div>
                     {a.status !== "Verified" && (
                       <button onClick={() => handleDelete(a._id)} style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", color: "#f87171", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
@@ -527,6 +449,14 @@ export default function StudentDashboard() {
           </div>
         )}
       </div>
+
+      {/* ✅ ChatBot is INSIDE return, BEFORE closing div */}
+      <ChatBot
+        student={s}
+        achievements={achievements}
+        documents={documents}
+      />
+
     </div>
   );
 }
